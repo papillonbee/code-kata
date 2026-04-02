@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="false">
+    <!-- Sync appenders (actual I/O happens here, on the async worker thread) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{ISO8601} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/app.log</file>
+        <encoder>
+            <pattern>%d{ISO8601} [%thread] %-5level %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!--
+      Never-block + discard (same idea as AsyncAppender in production configs):
+      - Application threads enqueue events; a single worker flushes to CONSOLE.
+      - neverBlock=true: if the queue is full, drop the event instead of blocking the caller.
+      - discardingThreshold=20: when the queue has only ~20 slots left, drop TRACE/DEBUG/INFO
+        first so WARN+ are more likely to survive under pressure.
+    -->
+    <appender name="CONSOLE-ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>512</queueSize>
+        <discardingThreshold>20</discardingThreshold>
+        <neverBlock>true</neverBlock>
+        <appender-ref ref="CONSOLE"/>
+    </appender>
+
+    <!-- File path: keep all levels until the queue is full; then neverBlock drops. -->
+    <appender name="FILE-ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <queueSize>512</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <neverBlock>true</neverBlock>
+        <appender-ref ref="FILE"/>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE-ASYNC"/> <!-- for local testing -->
+        <appender-ref ref="FILE-ASYNC"/><!-- for production -->
+    </root>
+</configuration>
