@@ -1,0 +1,10 @@
+2026-04-02 19:52:40,731 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 100 A 1.23
+2026-04-02 19:52:40,732 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 101 B 4.56
+2026-04-02 19:52:59,805 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 100 A 1.23
+2026-04-02 19:52:59,807 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 100 A 1.23
+2026-04-02 19:52:59,807 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 100 A 1.23
+2026-04-02 19:52:59,807 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 101 B 4.56
+2026-04-02 20:13:38,822 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 100 A 1.23
+2026-04-02 20:13:38,823 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 100 A 1.23
+2026-04-02 20:13:38,823 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 100 A 1.23
+2026-04-02 20:13:38,823 [main] WARN  c.c.k.s.ShoppingCartServiceImpl - cart[cartId=1] found, adding item: 101 B 4.56
