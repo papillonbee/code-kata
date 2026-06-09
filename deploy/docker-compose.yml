@@ -1,0 +1,21 @@
+# change name to your project name
+name: code-kata-local
+networks:
+  local_dev:
+services:
+  mysql:
+    image: mysql:8.3.0
+    restart: always
+    networks:
+      - local_dev
+    ports:
+      - 3306:3306
+    command:
+      - "--character-set-server=utf8mb4"
+    environment:
+      # your root pass
+      MYSQL_ROOT_PASSWORD: root
+
+# pip3 install podman-compose
+# podman-compose up -d --build
+# podman-compose down
